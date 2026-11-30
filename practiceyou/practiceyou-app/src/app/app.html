@@ -1,0 +1,57 @@
+<h1>hi im kt</h1>
+<h2></h2>
+<app-signup></app-signup>
+<!-- 1 event binding example-->
+<button (click)="eventfunctionname()" >click me</button>
+<!-- in the above the (click) is a event like that many events are present]) -->
+<!-- input event -->
+ <input type="text"(input)="inputEventexample($event.type)">
+<!-- 11 Category	Angular Event Binding	What Triggers It
+(click) is an event binding (also called output binding). The parentheses () tell Angular to listen for a specific DOM event (click) on the <button> element and run eventfunctionname() in your component when that event occurs.
+Mouse	(click)	Single click / tap
+(dblclick)	Double click
+(mousedown) / (mouseup)	Mouse button pressed down / released
+(mouseenter) / (mouseleave)	Pointer enters / leaves an element (does not bubble)
+(mouseover) / (mouseout)	Pointer moves over / out of an element (bubbles)
+(mousemove)	Pointer moves while inside an element
+(contextmenu)	Right-click (opens context menu)
+Keyboard	(keydown) / (keyup)	Any key pressed / released
+(keydown.enter) / (keyup.escape)	Specific key filter (e.g., enter, escape, tab, arrowdown, space)
+Form & Input	(input)	Value changes immediately as the user types or adjusts a control
+(change)	Value commits (e.g., after blurring a text input, or selecting a dropdown/checkbox)
+(submit)	A <form> is submitted
+(focus) / (blur)	Element gains / loses focus
+Clipboard & Drag	(copy) / (cut) / (paste)	Clipboard actions on an element
+(dragstart) / (drop)	Drag-and-drop operations
+Window & Scroll	(scroll)	Element or container scrolls
+(resize)	Window resizes (often paired with @HostListener or template refs) -->
+<h1>Events</h1>
+<input type="text" (input)="handleEvent($event.type)">
+<input type="text" (change)="handleEvent($event.type)">
+<button (click)="handleEvent($event. type)">Click</button>
+<select name="" (change)="handleEvent($event. type)" id="">
+<option value="">car</option>
+<option value="">bike</option>
+<option value="">mobile</option>
+</select>
+
+<input type="text" (blur)="handleEvent($event.type)">
+<input type="text" (focus)="handleEvent($event.type)">
+<div (mouseleave)="handleEvent($event. type)" class="div1">
+
+</div>
+
+<div (mouseenter)="handleEvent($event.type)" class="div2">
+
+</div>
+<!-- 1 end -->
+
+<!-- 2 property binding 1:55:20 https://www.youtube.com/watch?v=t7oFCUmBJO0 -->
+<h1>property binding</h1>
+
+<button disabled={{btnDisable}}>clickhere</button><h5>here interpolatrion is doine and it is consisering btnDisable as just a string and not a boolean value so propertyu binding should be used here  </h5>
+<h5>syntaxx for property binding</h5>
+<button [disabled]="btnDisable">propertybindig example</button>
+<!--syntaxx for property binding <element [property]="expression"></element> -->
+<button (click)="toggle()" >toggling previous buytton using property binding</button>
+<!-- 2 end  -->
