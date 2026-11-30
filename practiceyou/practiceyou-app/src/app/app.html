@@ -55,3 +55,19 @@ Window & Scroll	(scroll)	Element or container scrolls
 <!--syntaxx for property binding <element [property]="expression"></element> -->
 <button (click)="toggle()" >toggling previous buytton using property binding</button>
 <!-- 2 end  -->
+<!-- 3signals  -->
+ <h1>signals</h1>
+ <button (click)="updateData()">update</button>
+ <h1>{{data}}</h1>
+
+ 
+ <h5>signal:{{count()}}</h5>
+ <button (click)="updateCount()">signalexamplincrease</button>
+ 
+
+<!-- 3 end -->
+<!-- computed signal -->
+
+
+<h1>computed signals</h1>
+<h5>{{area}}</h5>
