@@ -7,6 +7,7 @@ import { UserBadgeComponent } from './user-badge/user-badge.component';
 import { AppleBoxComponent } from './user-badge/apple-box.component';
 import { SubmitBoxComponent } from './user-badge/profile';
 import { TaskBoardComponent } from './user-badge/controlflowexample';
+import { TaskListComponent } from './components/task-list.component';
 
 @Component({
   imports: [
@@ -14,7 +15,8 @@ import { TaskBoardComponent } from './user-badge/controlflowexample';
     UserBadgeComponent,
     AppleBoxComponent,
     SubmitBoxComponent,
-    TaskBoardComponent
+    TaskBoardComponent,
+    TaskListComponent,
   ],
   selector: 'app-root',
   styleUrl: './app.scss',
@@ -32,6 +34,9 @@ import { TaskBoardComponent } from './user-badge/controlflowexample';
 
       <h1>Task Board</h1>
       <app-task-board />
+
+      <h1>Task Service & Reactive Count</h1>
+      <app-task-list />
     </main>
 
     <router-outlet />
@@ -45,7 +50,7 @@ export class App implements OnInit {
     // runCalculatorDemo();
     runTaskInterfacesDemo();
 
-    const mgr = new Manager("sampada", "Engineering", 120000);
+    const mgr = new Manager('sampada', 'Engineering', 120000);
     console.log(mgr.name);
   }
 

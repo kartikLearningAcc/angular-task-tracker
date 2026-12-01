@@ -58,16 +58,32 @@ Window & Scroll	(scroll)	Element or container scrolls
 <!-- 3signals  -->
  <h1>signals</h1>
  <button (click)="updateData()">update</button>
- <h1>{{data}}</h1>
+ <h1 >{{data}}</h1>
 
  
- <h5>signal:{{count()}}</h5>
+ <h5 [style.color]="color">signal:{{count()}}</h5>
  <button (click)="updateCount()">signalexamplincrease</button>
  
 
-<!-- 3 end -->
 <!-- computed signal -->
 
 
 <h1>computed signals</h1>
-<h5>{{area}}</h5>
+<h5>{{area()}}</h5>
+
+<h5>effects{{speed()}}</h5>
+<h5>{{speeds()}}</h5>
+<h1>set values</h1>
+<input type="text" [value]="stuName()" (input)="setValue($event.target.value)">
+<button (click)="resetvalue()">resetvalue</button>
+<h5>the student name{{stuName()}}</h5>
+<!-- 3 end -->
+<h1 class="heading">styling css</h1>
+
+<!-- 4 control flow statements -->
+ <h1>control flow </h1>
+ <div>
+ @if(ifprsent()){
+    <h5>hello sam</h5>
+ }
+ </div>

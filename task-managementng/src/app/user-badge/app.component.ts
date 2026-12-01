@@ -19,7 +19,7 @@ export class AppComponent {
 
   // Parent updates its own data when the child's event fires
   reduceApple(): void {
-    if (this.apples() < 0) {
+    if (this.apples() <= 0) {
       console.warn('No more apples left to eat!');
     }
     this.apples.update((current) => current - 1);
