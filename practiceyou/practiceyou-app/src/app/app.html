@@ -80,10 +80,29 @@ Window & Scroll	(scroll)	Element or container scrolls
 <!-- 3 end -->
 <h1 class="heading">styling css</h1>
 
-<!-- 4 control flow statements -->
+<!-- 4 control flow statements with directives @if @else-->
  <h1>control flow </h1>
  <div>
  @if(ifprsent()){
     <h5>hello sam</h5>
+ }@else(){
+    <h5>hello sam go and login</h5>
  }
  </div>
+ <!-- end4 -->
+  <!-- 5 @for  -->
+   <h1>@ for example</h1>
+
+   <div>
+    @for(userVariable of usersArray();track userVariable){
+        <li>{{userVariable}}</li>
+    
+    }
+    <hr>
+    <h1>@ for array of objects</h1>
+    @for (userdetVar of userDetail(); track userdetVar.id) {
+       <ul> {{userdetVar.id}} {{userdetVar.name}} 
+        @if($first){<span style="color: red;">first user</span>}</ul>
+        @if ($last) {<span style="color: blue;">last user</span>}
+    }
+   </div>

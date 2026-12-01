@@ -84,4 +84,10 @@ setValue(val:string){
 // directives, control flow statements BlockPurposeRelated Sub-blocks@ifConditional rendering@else if, @else@forLooping / repeating content@empty@switchMulti-way conditional selection@case, @default@deferLazy loading of template parts@placeholder, @loading, @error
 
 ifprsent=signal(false)
+//@for directive
+usersArray=signal(["sanjana","sam","deepti"])
+userDetail=signal([
+  {id:1,name:"ani"},
+  {id:2,name:"bharath"}
+])
 }
