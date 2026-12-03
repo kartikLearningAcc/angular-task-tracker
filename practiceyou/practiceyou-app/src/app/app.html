@@ -106,3 +106,53 @@ Window & Scroll	(scroll)	Element or container scrolls
         @if ($last) {<span style="color: blue;">last user</span>}
     }
    </div>
+   <!-- 5 end -->
+    <!-- 6 switch case -->
+     <h1>switch example</h1>
+     @switch(switcSigVari()){
+        @case('not started'){
+            <h5>case one ex</h5>
+        }
+        @case ('success') {
+            <h5>loaded</h5>
+        }
+        @default {
+            <h5>defaulkt ex</h5>
+         }
+        <!-- end switch -->
+        }
+     <!--7 two way data binding  -->
+     <h1>two way data binding</h1>
+     <h3>binding with signals </h3>
+     <input type="text" (input)="toWyDtaBind.set($event.target.value)">
+     <h5>the input given is :{{toWyDtaBind()}}</h5>
+     <h3>with properties</h3>
+     <input type="text" [(ngModel)]="age">
+     <h3>twoWayDataBind objects with signal</h3>
+     <!-- this is incomplete code -->
+     <input type="text" (input)="handleupdate('namel', $event.target.value)">n
+     <h1>{{toWyDtaObj().name}}</h1>
+     <!--  -->
+     <!-- 8 getter and setter for signals -->    
+<h1>getter and setter for signals</h1>
+<!-- heere it is a getaccessor so () is not used with the usrName -->
+<h5>{{usrName}}</h5>
+<input type="text" [(ngModel)]="userName">
+<hr>
+<!-- // getter and setter for signals for objects -->
+<h5>{{usrCollege}}</h5>
+<input type="text" [(ngModel)]="usrCollege" id="">
+
+<hr>
+<!--8  to do list example-->
+ <h1>8 to do list</h1>
+ <ul>
+ @for (todoVar of tasks(); track todoVar.id) {
+    <li><span>{{todoVar.id+1}}</span><span>{{todoVar.title}}</span>
+        <button (click)="deleteTask(todoVar.id)">delete</button></li>
+ }
+ <input type="text" (input)="title.set($event.target.value)" placeholder="enter task" name="" id="">
+ <button (click)="addTask()">add task</button>
+ </ul>
+
+

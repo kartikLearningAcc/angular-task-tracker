@@ -1,9 +1,10 @@
 import { Component, effect, signal,computed, WritableSignal, Signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { Signup } from './signup/signup';
+import { FormsModule } from '@angular/forms';
 
 @Component({
-  imports: [RouterOutlet, Signup],
+  imports: [RouterOutlet, Signup, FormsModule],
   selector: 'app-root',
   styleUrl: './app.scss',
   templateUrl: './app.html',
@@ -84,10 +85,67 @@ setValue(val:string){
 // directives, control flow statements BlockPurposeRelated Sub-blocks@ifConditional rendering@else if, @else@forLooping / repeating content@empty@switchMulti-way conditional selection@case, @default@deferLazy loading of template parts@placeholder, @loading, @error
 
 ifprsent=signal(false)
+
 //@for directive
+
+
 usersArray=signal(["sanjana","sam","deepti"])
 userDetail=signal([
   {id:1,name:"ani"},
   {id:2,name:"bharath"}
 ])
+
+//switch statements
+switcSigVari=signal<string>("not started")
+
+//two way data binding
+//with signal
+toWyDtaBind=signal(' ')
+//with property
+age=20
+//object with signal
+toWyDtaObj=signal({
+  name:"sam",
+  age:24
+
+})
+handleupdate(namel:string,tarval:string){
+this.toWyDtaObj.update((item)=>({...item,namel:tarval}))
+}
+//getter and setter for signals
+//for propeties
+userName=signal("sam")
+get usrName(){
+  return this.userName();
+}
+set usrname(valuevar:string){
+  this.userName.set(valuevar)
+}
+userdataobj=signal({
+  college:'akash pu college',
+  email:'akash@gmail.com'
+})
+get usrCollege(){
+  return this.userdataobj().college
+}
+set usrCollege(objsetingvaluevar){
+   this.userdataobj.update((item)=>({...item,college:objsetingvaluevar}))
+}
+// to do list with example
+tasks=signal([
+  {id:0,title:"team lunch",completed:false}
+])
+deleteRecord(){
+  
+}
+addTask(){
+  if(this.title()){ 
+  this.tasks.update((item)=>([...item,{id:this.tasks().length,title:this.title(),completed:false}]
+  ))
+this.title.set('')
+}
+}
+deleteTask(id:number){
+  return this.tasks.update((tasks)=>tasks.filter((tasks)=>tasks.id!=id))
+}
 }
