@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { Counter } from '../counterService/counter';
 
 @Component({
   imports: [],
@@ -6,4 +7,8 @@ import { Component } from '@angular/core';
   styleUrl: './display-count.scss',
   templateUrl: './display-count.html',
 })
-export class DisplayCount {}
+export class DisplayCount {
+  constructor(public dependencyVarnme:Counter)
+{
+
+}}
