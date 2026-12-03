@@ -1,10 +1,18 @@
 import { Component, effect, signal,computed, WritableSignal, Signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { RouterLink, RouterOutlet } from '@angular/router';
 import { Signup } from './signup/signup';
 import { FormsModule } from '@angular/forms';
-
+import { SearchBox } from './search-box/search-box';
+import { Child } from './child/child';
+import { DisplayCount } from './dependencyinjection/display-count/display-count';
+import { ControlCount } from './dependencyinjection/control-count/control-count';
+import { CommonModule } from '@angular/common';
+import { TrimtextPipe } from './csutompipe/trimtext-pipe';
+import { Header } from './components/header/header';
 @Component({
-  imports: [RouterOutlet, Signup, FormsModule],
+  imports: [RouterOutlet, Signup, FormsModule, SearchBox, Child, DisplayCount, ControlCount, CommonModule,
+    TrimtextPipe,RouterOutlet, RouterLink, Header
+   ],
   selector: 'app-root',
   styleUrl: './app.scss',
   templateUrl: './app.html',
@@ -47,9 +55,7 @@ constructor(){
     } 
   }
   })
-
 }
-
 data=0;
 updateData(){
   this.data++
@@ -148,4 +154,25 @@ this.title.set('')
 deleteTask(id:number){
   return this.tasks.update((tasks)=>tasks.filter((tasks)=>tasks.id!=id))
 }
+
+//directives 
+// userarraydir=signal(["abhi","sam","nav"])
+  userNamefromparent=signal("this is signal from parent component wich isgoing to child")
+// addNewUser(){
+//   this.users.update((data)=>([...data,this.newUser()]))
+// }
+//   datacommimgfromchild=signal('')
+// selecteduserdisplaycommingfromchild(name:string){
+//   this.selecteduserdisplaycommingfromchild.set(name)
+// }
+
+///pipelines
+pipelinex=signal('who is abhi')
+exinputname=signal('')
+amt=100
+date="24-4-2026"
+mobile='samsung'
+todya=new Date
+studetaqils=signal({name:'abhi',age:21})
+trimtextvar="code step by step"
 }

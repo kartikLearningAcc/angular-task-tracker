@@ -50,7 +50,7 @@ export class App implements OnInit {
     // runCalculatorDemo();
     runTaskInterfacesDemo();
 
-    const mgr = new Manager('sampada', 'Engineering', 120000);
+    const mgr = new Manager('muk', 'Engineering', 120000);
     console.log(mgr.name);
   }
 

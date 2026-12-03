@@ -153,6 +153,47 @@ Window & Scroll	(scroll)	Element or container scrolls
  }
  <input type="text" (input)="title.set($event.target.value)" placeholder="enter task" name="" id="">
  <button (click)="addTask()">add task</button>
- </ul>
+ </ul> 
+ <!-- 9 directives -->
+  <h1>directives</h1>
+  <!-- depreciated so left this part -->
+  <!-- <ul *ngFor="let users of userarraydir()"> userarraydir</ul> -->
+<h1>inline component example</h1>
+<app-search-box></app-search-box>
+
+<!-- 10 parent and child components -->
+<!-- <input type="text" (input)="newUser.set($event.target.value)">
+<button (click)="addNewUser()"></button>
+<h3>{{selecteduserdisplaycommingfromchild()}}</h3>
+
+<app-child [userNamefromparent]="userNamefromparent()" (selecteduserdisplaycommingfromchild)="selecteduserdisplaycommingfromchild($event)"></app-child> -->
+<h1>dependency injection </h1>
+<app-display-count></app-display-count>
+<hr>
+<app-control-count></app-control-count>
+<!-- 10 pipelines -->
+ <h1>pipelines </h1>
+ <h5>{{pipelinex() | uppercase}}</h5>
+ <h5>{{pipelinex() | uppercase}}</h5>
+ <h5>{{pipelinex() | uppercase}}</h5>
+ <h5>{{pipelinex() | uppercase}}</h5>
+ <h5>{{exinputname() | uppercase}}</h5>
+ <input type="text" (input)="exinputname.set($event.target.value)">
+<h5>pipline data from input tag {{exinputname()}}</h5>
+<h5>currency exampl0e{{amt | currency:'INR'}}</h5>
+<h5>{{todya | date : 'y' }}</h5>
+<h5>{{todya | date : 'full'}}</h5>
+<h5>{{todya | date : 'mm'}}</h5>
+<h5>{{todya | date }}</h5>
+<h5>{{todya | date }}</h5>
+<h5>json{{studetaqils()|json}}</h5>
+<h2>custom pipes</h2>
+<h3>ng g pipe foldername/pipename</h3>
+<h3>{{trimtextvar | trimtext}}</h3>
+
+<!-- routing -->
+<h1>routingh1</h1> 
 
 
+<router-outlet></router-outlet>
+<app-header></app-header>

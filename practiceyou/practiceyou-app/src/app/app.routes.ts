@@ -1,3 +1,16 @@
+import { Component } from '@angular/core';
 import { Routes } from '@angular/router';
+import { Home } from './pagesRouting/home/home';
+import { About } from './pagesRouting/about/about';
+import { Profile } from './pagesRouting/profile/profile';
+import { Login } from './pagesRouting/login/login';
+import { PageNotFound } from './pages/page-not-found/page-not-found';
 
-export const routes: Routes = [];
+export const routes: Routes = [
+{path:"",component : Home},
+{path:"about",component:About},
+{path: "profile",component:Profile},
+{path: "login",component:Login},
+
+// {path:"**",redirectTo:''}// redirects to home page
+]; 
