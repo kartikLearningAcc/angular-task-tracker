@@ -153,6 +153,21 @@ Window & Scroll	(scroll)	Element or container scrolls
  }
  <input type="text" (input)="title.set($event.target.value)" placeholder="enter task" name="" id="">
  <button (click)="addTask()">add task</button>
- </ul>
+ </ul> 
+ <!-- 9 directives -->
+  <h1>directives</h1>
+  <!-- depreciated so left this part -->
+  <!-- <ul *ngFor="let users of userarraydir()"> userarraydir</ul> -->
+<h1>inline component example</h1>
+<app-search-box></app-search-box>
 
+<!-- 10 parent and child components -->
+<!-- <input type="text" (input)="newUser.set($event.target.value)">
+<button (click)="addNewUser()"></button>
+<h3>{{selecteduserdisplaycommingfromchild()}}</h3>
 
+<app-child [userNamefromparent]="userNamefromparent()" (selecteduserdisplaycommingfromchild)="selecteduserdisplaycommingfromchild($event)"></app-child> -->
+<h1>dependency injection </h1>
+<app-display-count></app-display-count>
+<hr>
+<app-control-count></app-control-count>

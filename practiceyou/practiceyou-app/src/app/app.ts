@@ -2,9 +2,12 @@ import { Component, effect, signal,computed, WritableSignal, Signal } from '@ang
 import { RouterOutlet } from '@angular/router';
 import { Signup } from './signup/signup';
 import { FormsModule } from '@angular/forms';
-
+import { SearchBox } from './search-box/search-box';
+import { Child } from './child/child';
+import { DisplayCount } from './display-count/display-count';
+import { ControlCount } from './control-count/control-count';
 @Component({
-  imports: [RouterOutlet, Signup, FormsModule],
+  imports: [RouterOutlet, Signup, FormsModule, SearchBox, Child,DisplayCount, ControlCount ],
   selector: 'app-root',
   styleUrl: './app.scss',
   templateUrl: './app.html',
@@ -148,4 +151,15 @@ this.title.set('')
 deleteTask(id:number){
   return this.tasks.update((tasks)=>tasks.filter((tasks)=>tasks.id!=id))
 }
+
+//directives 
+// userarraydir=signal(["abhi","sam","nav"])
+  userNamefromparent=signal("this is signal from parent component wich isgoing to child")
+// addNewUser(){
+//   this.users.update((data)=>([...data,this.newUser()]))
+// }
+//   datacommimgfromchild=signal('')
+// selecteduserdisplaycommingfromchild(name:string){
+//   this.selecteduserdisplaycommingfromchild.set(name)
+// }
 }
