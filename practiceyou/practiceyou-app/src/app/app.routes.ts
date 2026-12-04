@@ -8,7 +8,7 @@ import { PageNotFound } from './pages/page-not-found/page-not-found';
 
 export const routes: Routes = [
 {path:"",component : Home},
-{path:"about",component:About},
+{path:"about/name",component:About},
 {path: "profile",component:Profile},
 {path: "login",component:Login},
 
