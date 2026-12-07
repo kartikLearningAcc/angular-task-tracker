@@ -1,7 +1,7 @@
 import { Component, effect, signal,computed, WritableSignal, Signal } from '@angular/core';
 import { RouterLink, RouterOutlet } from '@angular/router';
 import { Signup } from './signup/signup';
-import { FormsModule } from '@angular/forms';
+import { FormControl, FormGroup, FormsModule, NgForm, ReactiveFormsModule, Validators } from '@angular/forms';
 import { SearchBox } from './search-box/search-box';
 import { Child } from './child/child';
 import { DisplayCount } from './dependencyinjection/display-count/display-count';
@@ -9,9 +9,13 @@ import { ControlCount } from './dependencyinjection/control-count/control-count'
 import { CommonModule } from '@angular/common';
 import { TrimtextPipe } from './csutompipe/trimtext-pipe';
 import { Header } from './components/header/header';
+import { email, form, FormField, minLength, required } from '@angular/forms/signals';
+import { from } from 'rxjs';
+import { Products } from './spiservice/products';
 @Component({
   imports: [RouterOutlet, Signup, FormsModule, SearchBox, Child, DisplayCount, ControlCount, CommonModule,
-    TrimtextPipe,RouterOutlet, RouterLink, Header
+    TrimtextPipe,RouterOutlet, RouterLink, Header, ReactiveFormsModule,
+    FormField,
    ],
   selector: 'app-root',
   styleUrl: './app.scss',
@@ -175,4 +179,41 @@ mobile='samsung'
 todya=new Date
 studetaqils=signal({name:'abhi',age:21})
 trimtextvar="code step by step"
+//reactiveforms
+emailivariforms=new FormControl('asdf')
+loggingin(){
+  console.log(this.emailivariforms.value);
+  
+}
+///formgroupping and reactive forms validation
+loginform=new FormGroup({
+  namesvar:new FormControl('',[Validators.required]),
+  email:new FormControl(''),
+  password:new FormControl('')
+
+})
+get namesvar(){
+  return this.loginform.get("namesvar")
+}
+handleprofile(){
+  console.log(this.loginform.value);
+  
+}
+
+///signal forms with validation
+loginmodel=signal({email:'',password:''})
+loginForm=form(this.loginmodel,(field)=>{
+  required(field.email,{message:"the email"})
+  minLength(field.email,5,{message:"enter valid email"})
+})
+submitForm(){
+  console.log(this.loginForm().value());
+  
+}
+userdetails:any=undefined
+addUser(data:NgForm){
+  console.log(data);
+  this.userdetails=data
+  
+}
 }

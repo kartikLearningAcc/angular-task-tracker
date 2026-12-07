@@ -7,3 +7,11 @@
     <li><a routerLink="/profile">profile</a></li>
 </ul>
 </div>
+
+<h1>services in angular</h1>
+<button (click)="loaddata()">load data</button>
+<ul>
+    @for(product of productdata();track product.id){
+        <li>{{product.name}},{{product.price}}</li>
+    }
+</ul>

@@ -1,1 +1,12 @@
 <p>login works!</p>
+<h1>dependency injection, api call with service </h1>
+<ul>
+    @for(product of productdatas(); track product.id){
+        <ul>
+            <li>product name{{product.title}}</li>
+            <li>product price{{product.price}}</li>
+            <li>product category{{product.category}} </li>
+            <hr>
+        </ul>
+    }
+</ul>

@@ -195,5 +195,65 @@ Window & Scroll	(scroll)	Element or container scrolls
 <h1>routingh1</h1> 
 
 
-<router-outlet></router-outlet>
+
+
 <app-header></app-header>
+
+<!-- nested child  -->
+ <nav>
+    <a routerLink="">homeim
+        
+    </a>
+    <br>
+    <a routerLink="profile">profiling</a>
+</nav>
+
+
+<router-outlet></router-outlet><h5> this responsible for displaying the output of routergiven the profile.html and home.html </h5>  
+
+<h1>reactive forms</h1>
+<input type="text" placeholder="enter mail" [formControl]="emailivariforms">\
+<button (click)="loggingin()">emaildisplay</button>
+
+<h1>form groupping</h1>
+<form [formGroup]="loginform" (ngSubmit)="handleprofile()" method="post">
+<input type="text" formControlName="namesvar">
+@if(namesvar?.hasError('required')&& namesvar.touched){
+    <span>this input field is required</span>
+}
+<input type="email" formControlName="email">
+<input type="password" formControlName="password">
+<button>submit</button>
+</form>
+
+<h1>signal forms</h1>
+<input type="email" placeholder="email" [formField]="loginForm.email">
+@if(loginForm.email().touched()&& loginForm.email().invalid()){
+ <ul>
+    @for (error of loginForm.email().errors(); track error) {
+        <LI>{{error.message}}</LI>
+    }
+ </ul>
+}
+<input type="password" placeholder="password" [formField]="loginForm.password">
+<button (click)="submitForm()">click to submit</button>
+
+<h1>template driven forms</h1>
+<ul>
+    <li>Name: {{userdetails?.gender}}</li>
+</ul>
+<form #userForm="ngForm" (ngSubmit)="addUser(userForm.value)" action="">
+<select name="gender" id="" ngModel>
+    <option value="" >select gender</option>
+    <option value="male">male</option>
+    <option value="female">demale</option>
+
+</select>
+<br>
+<input type="range" name="" ngModel>
+<br>
+<textarea name="userBio" id="" ngModel></textarea>
+<button>add user</button>
+</form>
+
+<h1>dependency injection, api call with service </h1>
